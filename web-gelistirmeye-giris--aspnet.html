@@ -1,0 +1,1220 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="ASP.NET 1.1 ile Web Geliştirme">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/tr-aspnet1.1-avril-2004/web-gelistirmeye-giris--aspnet.html">
+      
+      
+        <link rel="prev" href="temel-bilgiler.html">
+      
+      
+        <link rel="next" href="gelistirmenin-temelleri-aspnet.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>3. Web Geliştirmeye Giriş ASP.NET - ASP.NET 1.1 ile Web Geliştirme</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "ASP.NET 1.1 ile Web Geliştirme";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-web-gelistirmeye-giris-aspnet" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="ASP.NET 1.1 ile Web Geliştirme" class="md-header__button md-logo" aria-label="ASP.NET 1.1 ile Web Geliştirme" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ASP.NET 1.1 ile Web Geliştirme
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. Web Geliştirmeye Giriş  ASP.NET
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Karanlık moda geç"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Karanlık moda geç" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Aydınlık moda geç"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Aydınlık moda geç" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/tr-aspnet1.1-avril-2004" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="ASP.NET 1.1 ile Web Geliştirme" class="md-nav__button md-logo" aria-label="ASP.NET 1.1 ile Web Geliştirme" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ASP.NET 1.1 ile Web Geliştirme
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/tr-aspnet1.1-avril-2004" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hoş geldiniz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="giris.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Giriş
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="temel-bilgiler.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Temel Bilgiler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Web Geliştirmeye Giriş  ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="web-gelistirmeye-giris--aspnet.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Web Geliştirmeye Giriş  ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-araclar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Araçlar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-ilk-ornekler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. İlk örnekler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3. İlk örnekler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#331-temel-ornek-varyant-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.1. Temel örnek - varyant 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#332-temel-ornek-varyant-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.2. Temel örnek - varyant 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#333-temel-ornek-varyant-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.3. Temel örnek - varyant 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#334-temel-ornek-4-varyant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.4. Temel örnek - 4. varyant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#335-temel-ornek-varyant-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.5. Temel örnek - varyant 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#336-temel-ornek-varyant-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.6. Temel örnek - varyant 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#337-sonuc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.7. Sonuç
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gelistirmenin-temelleri-aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Geliştirmenin temelleri ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="kullanici-arayuzu-yonetimi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Kullanıcı Arayüzü Yönetimi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ornekler.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Örnekler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="asp-sunucu-bilesenleri---1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. ASP sunucu bileşenleri - 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="asp-sunucu-bilesenleri---2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. ASP sunucu bileşenleri - 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="asp-sunucu-bilesenleri---3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. ASP sunucu bileşenleri - 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ekler---web-gelistirme-araclari.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Ekler - Web Geliştirme Araçları
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="toc69180137" name="toc69180137" class="odt-bookmark-anchor"></span>
+<span id="toc69179879" name="toc69179879" class="odt-bookmark-anchor"></span>
+<span id="toc57014748" name="toc57014748" class="odt-bookmark-anchor"></span></p>
+<h1 id="3-web-gelistirmeye-giris-aspnet">3. <span style="color: #365f91">Web Geliştirmeye Giriş  ASP.NET</span></h1>
+<p><span id="toc69180138" name="toc69180138" class="odt-bookmark-anchor"></span>
+<span id="toc69179880" name="toc69179880" class="odt-bookmark-anchor"></span></p>
+<h2 id="31-introduction">3.1. <span style="color: #4f81bd">Introduction</span></h2>
+<p>Önceki bölümde, kullanılan programlama dilinden bağımsız olan web geliştirme ilkeleri tanıtılmıştır. Şu anda, web geliştirme pazarında üç teknoloji hakimdir:</p>
+<ul>
+  <li>J2EE, bir Java geliştirme platformudur. Çeşitli uygulama sunucularına kurulan Struts teknolojisiyle birlikte kullanılan J2EE platformu, esas olarak büyük projelerde kullanılmaktadır. Kullanılan dil olan Java sayesinde, bir J2EE uygulaması başlıca işletim sistemlerinde (Windows, Unix, Linux, Mac OS, ...) çalışabilir.
+  </li>
+  <li>PHP ise işletim sisteminden bağımsız bir yorumlu dildir. Java&#x27;nın aksine, bu nesne yönelimli bir dil değildir. Ancak PHP5 sürümü, dile nesne kavramını getirmelidir. Erişimi kolay olan PHP, küçük ve orta ölçekli projelerde yaygın olarak kullanılmaktadır. 
+  </li>
+  <li>ASP.NET, yalnızca .NET platformuna sahip Windows makinelerde (XP, 2000, 2003, ...) çalışan bir teknolojidir. Kullanılan geliştirme dili, .NET ve c.a.d ile uyumlu herhangi bir dil olabilir. Microsoft dilleri (C#, VB.NET, J#), Borland’ın Delphi’si, Perl, Python vb. dahil olmak üzere ondan fazla dil mevcuttur.
+  </li>
+</ul>
+
+<p>Önceki bölümde, bu üç teknolojinin her biri için kısa örnekler sunulmuştu. Bu belge, ASP.NET diliyle yapılan VB.NET web geliştirme sürecini ele almaktadır. Bu dilin bilindiğini varsayıyoruz. Bu nokta önemlidir. Burada yalnızca web geliştirme bağlamındaki kullanımına odaklanacağız. MVC web geliştirme metodolojisinden bahsederek bu konuyu daha ayrıntılı olarak açıklayalım.</p>
+<p>MVC modeline uygun bir web uygulaması şu şekilde yapılandırılacaktır:</p>
+<p><img src="images/1000000000000540000000F4AC812973.png" width="672" height="122" style="width:17.78cm;height:3.228cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000540000000F4AC812973.png" /></p>
+<p>3 katmanlı veya 3 seviyeli olarak adlandırılan bu mimari, MVC (Model View Controller) modeline uymayı amaçlar:</p>
+<ul>
+  <li>kullanıcı arayüzü V&#x27;dir (görünüm)
+  </li>
+  <li>uygulama mantığı C&#x27;dir (denetleyici)
+  </li>
+  <li>veri kaynakları ise M&#x27;dir (Model)
+  </li>
+</ul>
+
+<p><strong>Kullanıcı arayüzü</strong> genellikle bir web tarayıcısıdır, ancak ağ üzerinden web hizmetine istekler gönderen ve bu hizmetin gönderdiği sonuçları biçimlendiren bağımsız bir uygulama da olabilir. <strong>Uygulama mantığı,</strong> kullanıcı isteklerini işleyen komut dosyalarından oluşur. <strong>Veri kaynağı</strong> genellikle bir veritabanıdır, ancak basit düz dosyalar, bir LDAP dizini, uzak bir web hizmeti vb. de olabilir. Geliştiricinin, bu üç varlık arasında büyük bir bağımsızlık sağlaması önemlidir; böylece bunlardan biri değiştiğinde, diğer ikisinin değişmesi gerekmez veya çok az değişir. </p>
+<ul>
+  <li>Uygulamanın iş mantığı, istek-yanıt diyaloğunu kontrol eden sınıftan ayrı sınıflara yerleştirilecektir. Böylece, yukarıdaki [Logique applicative] bloğu aşağıdaki öğelerden oluşabilir:
+  </li>
+</ul>
+
+<p><img src="images/10000000000007250000032054B6C323.png" width="680" height="298" style="width:17.999cm;height:7.872cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000007250000032054B6C323.png" /></p>
+<p>[Logique Applicative] bloğunda ise</p>
+<ul>
+  <li>uygulamanın giriş kapısı olan denetleyici sınıfı.
+  </li>
+  <li>uygulamanın mantığı için gerekli sınıfları bir araya getiren [Classes métier] bloğu. Bu sınıflar istemciden bağımsızdır.
+  </li>
+  <li>servlet için gerekli verileri elde etmek üzere gerekli sınıfları bir araya getiren [Classes d&#x27;accès aux données] bloğu; bu veriler genellikle kalıcı verilerdir (BD, dosyalar, WEB hizmeti, ...)
+  </li>
+  <li>Uygulamanın görünümlerini oluşturan ASP sayfaları bloğu. 
+  </li>
+</ul>
+
+<p>Basit durumlarda, uygulama mantığı genellikle iki sınıfa indirgenir:</p>
+<ul>
+  <li>istemci-sunucu iletişimini sağlayan denetleyici sınıfı: isteğin işlenmesi, çeşitli yanıtların oluşturulması
+  </li>
+  <li>kontrolörden işlenecek verileri alan ve karşılığında sonuçları kontrolöre sağlayan iş sınıfı. Bu iş sınıfı, kalıcı verilere erişimi kendisi yönetir.
+  </li>
+</ul>
+
+<p>Web geliştirmenin özgünlüğü, kontrolör sınıfının ve sunum sayfalarının yazılmasına dayanır. İşletme sınıfları ve veri erişim sınıfları, hem web uygulamalarında hem de Windows uygulamalarında, hatta konsol türü uygulamalarda kullanılabilen klasik .NET sınıflarıdır. Bu sınıfların yazılması, nesne yönelimli programlama konusunda iyi bir bilgi birikimi gerektirir. Bu belgede, bu sınıflar VB.NET dilinde yazılacaktır; dolayısıyla bu dilin iyi bir şekilde bilindiği varsayılmaktadır. Bu bağlamda, veri erişim koduna gereğinden fazla ayrıntı girmeye gerek yoktur. ASP.NET ile ilgili kitapların neredeyse tamamında, ADO.NET&#x27;e ayrılmış bir bölüm bulunmaktadır. Yukarıdaki şema, verilere erişimin, web bağlamında kullanıldıklarının farkında olmayan tamamen klasik .NET sınıfları aracılığıyla sağlandığını göstermektedir. Web uygulamasının takım lideri olan denetleyici, ADO.NET ile ilgilenmek zorunda değildir. Kontrolörün tek bilmesi gereken, ihtiyaç duyduğu verileri hangi sınıftan ve nasıl talep edeceği. Hepsi bu kadar. Kontrolöre ADO.NET kodunu eklemek, yukarıda açıklanan MVC kavramına aykırıdır ve bunu yapmayacağız.</p>
+<p><span id="toc69180139" name="toc69180139" class="odt-bookmark-anchor"></span>
+<span id="toc69179881" name="toc69179881" class="odt-bookmark-anchor"></span></p>
+<h2 id="32-araclar">3.2. <span style="color: #4f81bd">Araçlar</span></h2>
+<p>Bu belge öğrencilere yöneliktir, bu nedenle internetten indirilebilen ücretsiz araçlarla çalışacağız:</p>
+<ul>
+  <li>.NET platformu (derleyiciler, belgeler)
+  </li>
+  <li>Cassini web sunucusunu da içeren WebMatrix geliştirme ortamı
+  </li>
+  <li>çeşitli SGBD araçları (MSDE, MySQL)
+  </li>
+</ul>
+
+<p>Okuyucunun, bu farklı araçların nereden bulunabileceğini ve nasıl kurulacağını gösteren &quot;Web Araçları&quot; ekine bakması önerilir. Çoğu zaman, sadece üç araca ihtiyacımız olacaktır:</p>
+<ul>
+  <li>web uygulamalarını yazmak için bir metin düzenleyici.
+  </li>
+  <li>VB.NET kodunu yazmak için bir geliştirme aracı (bu kod önemli olduğunda). Bu tür araçlar genellikle kod yazma yardımı (otomatik kod tamamlama) ve kod yazılırken ya da derleme sırasında sözdizimsel hataları bildirir.
+  </li>
+  <li>Yazılan web uygulamalarını test etmek için bir web sunucusu. Bu belgede Cassini ele alınacaktır. IIS sunucusuna sahip okuyucular, Cassini&#x27;yi IIS ile değiştirebilirler. Her ikisi de .NET ile uyumludur. Ancak Cassini yalnızca yerel istekleri (localhost) yanıtlayabilirken, IIS harici makinelerden gelen istekleri de yanıtlayabilir.
+  </li>
+</ul>
+
+<p>VB.NET ile geliştirme yapmak için mükemmel bir ticari ortam, Microsoft&#x27;un Visual Studio.NET&#x27;sidir. Bu çok zengin özelliklere sahip IDE, her türlü belgeyi (VB.NET kodu, HTML belgeleri, XML, stil sayfaları vb.) yönetmeye olanak tanır. Kod yazımı sırasında, otomatik kod &quot;tamamlama&quot; özelliği sayesinde çok değerli bir yardım sunar. Bununla birlikte, geliştiricinin verimliliğini önemli ölçüde artıran bu aracın, sahip olduğu avantajların bir dezavantajı da vardır: geliştiriciyi, etkili olsa da her zaman uygun olmayan standart bir geliştirme moduna hapseder.</p>
+<p>Cassini sunucusunu [WebMatrix] dışında kullanmak mümkündür ve bunu sık sık yapacağız. Sunucunun yürütülebilir dosyası &lt;WebMatrix&gt;\&lt;sürüm&gt;\WebServer.exe konumunda bulunur; burada &lt;WebMatrix&gt;, [WebMatrix]&#x27;in kurulum dizini ve &lt;version&gt; ise sürüm numarasıdır:</p>
+<p><img src="images/10000000000001750000011B3CCCC791.png" width="373" height="283" style="width:9.869cm;height:7.488cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001750000011B3CCCC791.png" /></p>
+<p>Bir DOS penceresi açalım ve Cassini sunucusunun klasörüne gidelim:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>E:\Program Files\Microsoft ASP.NET Web Matrix\v0.6.812&gt;dir
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>...
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>29/05/2003  11:00               53 248 WebServer.exe
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>...
+</code></pre></div>
+<p>[WebServer.exe] komutunu herhangi bir parametre olmadan çalıştıralım:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>E:\Program Files\Microsoft ASP.NET Web Matrix\v0.6.812&gt;webserver
+</code></pre></div>
+<p><img src="images/10000000000001DD000001517C46003F.png" width="477" height="337" style="width:12.621cm;height:8.916cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001DD000001517C46003F.png" /></p>
+<p>Yukarıdaki panel, [WebServer/Cassini] uygulamasının üç parametre kabul ettiğini gösteriyor:</p>
+<ul>
+  <li><b>/port</b>: web hizmetinin bağlantı noktası numarası. Herhangi bir değer olabilir. Varsayılan değer 80&#x27;dir
+  </li>
+  <li><b>/path</b>: diskteki bir klasörün fiziksel yolu
+  </li>
+  <li><b>/vpath</b>: önceki fiziksel klasöre bağlı sanal klasör.
+  </li>
+</ul>
+
+<p>Örneklerimizi, bu belgenin farklı bölümleri için chap1, chap2, ... klasörlerini içeren, kök dizini P olan bir dosya ağacına yerleştireceğiz. Bu fiziksel P klasörüne sanal yol V&#x27;yi eşleştireceğiz. Ayrıca, Cassini&#x27;yi aşağıdaki DOS komutuyla çalıştıracağız:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>dos&gt; WebServer /port:80 /path:P vpath:V
+</code></pre></div>
+<p>Örneğin, sunucunun fiziksel kök dizinini [D:\data\devel\aspnet\poly] ve sanal kök dizinini [aspnet] olarak belirlemek istiyorsak, web sunucusunu başlatmak için kullanacağımız DOS komutu şöyledir: </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>dos&gt; WebServer /port:80 /path:D:\data\devel\aspnet\poly vpath:/aspnet
+</code></pre></div>
+<p>Bu komutu bir kısayola ekleyebilirsiniz. Cassini başlatıldığında görev çubuğuna bir simge yerleştirilir. Bu simgeye çift tıklayarak sunucunun Durdur/Başlat paneline erişebilirsiniz:</p>
+<p><img src="images/10000000000001A9000000DE66B70DC8.png" width="425" height="222" style="width:11.245cm;height:5.874cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A9000000DE66B70DC8.png" /></p>
+<p>Panel, başlatılırken kullanılan üç parametreyi gösterir. İki adet başlatma/durdurma düğmesi ve web ağacının kök dizinine yönlendiren bir test bağlantısı sunar. Bu bağlantıyı takip ediyoruz. Bir tarayıcı açılır ve URL [http://localhost/aspnet] sayfası istenir. Yukarıdaki [Physical Path] alanında belirtilen klasörün içeriğini elde ediyoruz:</p>
+<p><img src="images/10000000000001AA000000B22296C0D4.png" width="426" height="178" style="width:11.271cm;height:4.71cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001AA000000B22296C0D4.png" /></p>
+<p>Örnekte, istenen URL bir web belgesine değil bir klasöre karşılık geldiğinden, sunucu belirli bir web belgesi yerine bu klasörün içeriğini görüntüledi. Bu klasörde [default.aspx] adlı bir dosya varsa, bu dosya görüntülenecektir. Örneğin, aşağıdaki dosyayı oluşturup Cassini web dizin yapısının kök dizinine (burada d:\data\devel\aspnet\poly) yerleştirelim:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Page d&#39;entrée<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    Page d&#39;index...
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">dos</span><span class="o">&gt;</span><span class="nb">dir</span> <span class="n">d</span><span class="p">:</span>\<span class="n">data</span>\<span class="n">devel</span>\<span class="n">aspnet</span>\<span class="n">poly</span>\<span class="n">default</span><span class="o">.</span><span class="n">aspx</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="mi">23</span><span class="o">/</span><span class="mi">03</span><span class="o">/</span><span class="mi">2004</span>  <span class="mi">18</span><span class="p">:</span><span class="mi">21</span>                  <span class="mi">107</span> <span class="n">default</span><span class="o">.</span><span class="n">aspx</span>
+</code></pre></div>
+<p>Şimdi bir tarayıcıyla URL [http://localhost/aspnet] adresini açalım:</p>
+<p><img src="images/10000000000001930000007E3010A7C6.png" width="403" height="126" style="width:10.663cm;height:3.334cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001930000007E3010A7C6.png" /></p>
+<p>Görüyoruz ki aslında görüntülenen URL ve [http://localhost/aspnet/default.aspx]&#x27;tir. Belgenin devamında, Cassini&#x27;nin Cassini(path,vpath) notasyonu ile nasıl yapılandırılması gerektiğini açıklayacağız; burada [path], sunucunun web dizin ağacının kök klasörünün adı, [vpath] ise buna ilişkin sanal yoldur. Cassini(path,vpath) sunucusunda, [http://localhost/vpath/XX] URL’sinin fiziksel yol [path\XX]’e karşılık geldiğini hatırlayalım. Tüm belgelerimizi &lt;webroot&gt; adını vereceğimiz bir fiziksel kök dizin altına yerleştireceğiz. Böylece &lt;webroot&gt;\chap2\here1.aspx dosyasından bahsedebileceğiz. Her okuyucu için bu &lt;webroot&gt; kökü, kendi kişisel bilgisayarındaki bir klasör olacaktır. Buradaki ekran görüntülerinde bu klasörün genellikle [d:\data\devel\aspnet\poly] olduğu görülecektir. Ancak testler farklı bilgisayarlarda yapıldığından, bu her zaman böyle olmayacaktır.</p>
+<p><span id="toc69180140" name="toc69180140" class="odt-bookmark-anchor"></span>
+<span id="toc69179882" name="toc69179882" class="odt-bookmark-anchor"></span></p>
+<h2 id="33-ilk-ornekler">3.3. <span style="color: #4f81bd">İlk örnekler</span></h2>
+<p>VB.NET ile oluşturulan dinamik web sayfalarının basit örneklerini sunacağız. Okuyucunun, geliştirme ortamının doğru şekilde kurulduğunu doğrulamak için bunları test etmesi önerilir. Bir ASP.NET sayfasını oluşturmanın birkaç yolu olduğunu göreceğiz. Geliştirme çalışmalarımızın devamı için bunlardan birini seçeceğiz.</p>
+<p><span id="toc69180141" name="toc69180141" class="odt-bookmark-anchor"></span>
+<span id="toc69179883" name="toc69179883" class="odt-bookmark-anchor"></span></p>
+<h3 id="331-temel-ornek-varyant-1">3.3.1. <span style="color: #4f81bd">Temel örnek - varyant 1</span></h3>
+<p><strong>Gerekli araçlar</strong>: bir metin düzenleyici, Cassini web sunucusu</p>
+<p>Bir önceki bölümdeki örneği ele alıyoruz. Aşağıdaki [heure1.aspx] dosyasını oluşturuyoruz:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>      <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Demo asp.net <span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>  <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>      Il est <span class="err">&lt;</span>% =Date.Now.ToString(&quot;T&quot;) %&gt;
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Bu kod, özel bir &lt;% ... %&gt; etiketine sahip HTML kodudur. Bu etiket içine VB.NET kodu yerleştirilebilir. Buradaki kod</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Date.Now.ToString(&quot;T&quot;)
+</code></pre></div>
+<p>kodu, o anki saati temsil eden bir C karakter dizisi üretir. &lt;% ... %&gt; etiketi daha sonra bu C karakter dizisiyle değiştirilir. Dolayısıyla, C karakter dizisi 18:11:01 ise, VB.NET kodunu içeren HTML satırı şu şekilde olur:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>      Il est 18:11:01
+</code></pre></div>
+<p>Yukarıdaki kodu [&lt;webroot&gt;\chap2\heure1.aspx] dosyasına yerleştirelim. Cassini&#x27;yi (&lt;webroot&gt;,/aspnet) çalıştıralım ve bir tarayıcıyla URL [http://localhost/aspnet/chap2/heure1.aspx] adresini açalım:</p>
+<p><img src="images/10000000000001E70000007A24355C20.png" width="487" height="122" style="width:12.885cm;height:3.228cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001E70000007A24355C20.png" /></p>
+<p>Bu sonucu elde ettiğimizde, geliştirme ortamının doğru bir şekilde kurulduğunu anlarız. [heure1.aspx] sayfası, VB.NET kodunu içerdiği için derlenmiştir. Derleme işlemi sonucunda bir dll dosyası oluşturulmuş, bu dosya bir sistem klasörüne kaydedilmiş ve ardından Cassini sunucusu tarafından çalıştırılmıştır.</p>
+<p><span id="toc69180142" name="toc69180142" class="odt-bookmark-anchor"></span>
+<span id="toc69179884" name="toc69179884" class="odt-bookmark-anchor"></span></p>
+<h3 id="332-temel-ornek-varyant-2">3.3.2. <span style="color: #4f81bd">Temel örnek - varyant 2</span></h3>
+<p><strong>Gerekli araçlar</strong>: bir metin düzenleyici, Cassini web sunucusu</p>
+<p>[heure1.aspx] belgesi, HTML kodunu ve VB.NET kodunu bir arada içerir. Bu kadar basit bir örnekte bu bir sorun teşkil etmez. Daha fazla VB.NET kodu eklemek gerekirse, HTML kodunu VB kodundan daha fazla ayırmak istenir. Bunu, VB kodunu bir &lt;script&gt; etiketi içine alarak gerçekleştirebiliriz:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">runat</span><span class="o">=</span><span class="s">&quot;server&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">     </span><span class="err">&#39;</span><span class="w"> </span><span class="nx">HTML</span><span class="w"> </span><span class="nx">kodu</span><span class="w"> </span><span class="nx">tarafından</span><span class="w"> </span><span class="nx">görüntülenecek</span><span class="w"> </span><span class="nx">verilerin</span><span class="w"> </span><span class="nx">hesaplanması</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">...</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>....
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>&#39; hesaplanan değerlerin komut dosyası kısmı tarafından görüntülenmesi
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>[heure2.aspx] örneği bu yöntemi göstermektedir:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">runat</span><span class="o">=</span><span class="s">&quot;server&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="nx">Dim</span><span class="w"> </span><span class="nx">maintenant</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nb">String</span><span class="o">=</span><span class="nb">Date</span><span class="p">.</span><span class="nx">Now</span><span class="p">.</span><span class="nx">ToString</span><span class="p">(</span><span class="s2">&quot;T&quot;</span><span class="p">)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Demo asp.net <span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>        Il est
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>        <span class="err">&lt;</span>% =maintenant %&gt;
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>[heure2.aspx] belgesini Cassini web sunucusunun (&lt;webroot&gt;,/aspnet) [&lt;webroot&gt;\chap2\heure2.aspx] dizin yapısına yerleştiriyoruz ve bir tarayıcıyla belgeyi çağırıyoruz:</p>
+<p><img src="images/10000000000001F40000007715F0E4DD.png" width="500" height="119" style="width:13.229cm;height:3.149cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F40000007715F0E4DD.png" /></p>
+<p><span id="toc69180143" name="toc69180143" class="odt-bookmark-anchor"></span>
+<span id="toc69179885" name="toc69179885" class="odt-bookmark-anchor"></span></p>
+<h3 id="333-temel-ornek-varyant-3">3.3.3. <span style="color: #4f81bd">Temel örnek - varyant 3</span></h3>
+<p><strong>Gerekli araçlar</strong>: bir metin düzenleyici, Cassini web sunucusu</p>
+<p>VB kodunu ve HTML kodunu iki ayrı dosyaya yerleştirerek bu ayrıştırma sürecini daha da ileriye götürüyoruz. HTML kodu [heure3.aspx] belgesinde, VB kodu ise [heure3.aspx.vb] belgesinde yer alacaktır. [heure3.aspx] dosyasının içeriği şu şekilde olacaktır:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-html">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;%@ Page Language=&quot;vb&quot; src=&quot;heure3.aspx.vb&quot; Inherits=&quot;heure3&quot; %&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;html&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;head&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &lt;title&gt;Demo asp.net&lt;/title&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;/head&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;body&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Il est</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &lt;% =maintenant %&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;/body&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;/html&gt;<span style="color:#0000ff"></span></span></span>
+</code></pre></div>
+
+<p>İki temel fark vardır:</p>
+<ul>
+  <li>henüz bilinmeyen özniteliklere sahip [Page] yönergesi
+  </li>
+  <li>hiçbir yerde başlatılmamış olmasına rağmen HTML kodunda [maintenant] değişkeninin kullanılması
+  </li>
+</ul>
+
+<p>[Page] yönergesi burada, sayfayı başlatacak olan VB kodunun başka bir dosyada olduğunu belirtmek için kullanılır. Bu dosyayı belirten ise [src] özniteliğidir. VB kodunun, [heure3] adlı bir sınıfa ait olduğunu göreceğiz. Geliştiriciye görünmez bir şekilde, bir .aspx dosyası, [Page] adlı bir temel sınıftan türetilen bir sınıfa dönüştürülür. Burada, HTML belgemiz, görüntülemesi gereken verileri tanımlayan ve hesaplayan sınıftan türetilmelidir. Bu durumda, [heure3.aspx.vb] dosyasında tanımlanan [heure3] sınıfıdır. Ayrıca, VB ve [heure3.aspx.vb] belgeleri ile HTML ve [heure3.aspx] belgeleri arasındaki bu üst-alt ilişki belirtilmelidir. Bu bağlantıyı belirten öznitelik [inherits]&#x27;tir. Bu öznitelik, [src] özniteliğinin işaret ettiği dosyada tanımlanan sınıfın adını belirtmelidir.</p>
+<p>Şimdi sayfanın VB kodunu inceleyelim:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">Public</span><span class="w"> </span><span class="n">Class</span><span class="w"> </span><span class="n">heure3</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">Inherits</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Web</span><span class="p">.</span><span class="n">UI</span><span class="p">.</span><span class="n">Page</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">     </span><span class="err">&#39;</span><span class="w"> </span><span class="n">görüntülenecek</span><span class="w"> </span><span class="n">web</span><span class="w"> </span><span class="n">sayfası</span><span class="w"> </span><span class="n">verileri</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="n">Protected</span><span class="w"> </span><span class="n">maintenant</span><span class="w"> </span><span class="n">As</span><span class="w"> </span><span class="n">String</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="n">Private</span><span class="w"> </span><span class="n">Sub</span><span class="w"> </span><span class="nf">Page_Load</span><span class="p">(</span><span class="n">ByVal</span><span class="w"> </span><span class="n">sender</span><span class="w"> </span><span class="n">As</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Object</span><span class="p">,</span><span class="w"> </span><span class="n">ByVal</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">As</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">EventArgs</span><span class="p">)</span><span class="w"> </span><span class="n">Handles</span><span class="w"> </span><span class="n">MyBase</span><span class="p">.</span><span class="n">Load</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">         </span><span class="err">&#39;</span><span class="n">web</span><span class="w"> </span><span class="n">sayfasındaki</span><span class="w"> </span><span class="n">veriler</span><span class="w"> </span><span class="n">hesaplanıyor</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">        </span><span class="n">maintenant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Date</span><span class="p">.</span><span class="n">Now</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s">&quot;T&quot;</span><span class="p">)</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">    </span><span class="n">End</span><span class="w"> </span><span class="n">Sub</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="n">End</span><span class="w"> </span><span class="n">Class</span>
+</code></pre></div>
+<p>Aşağıdaki noktalara dikkat edilmelidir:</p>
+<ul>
+  <li>VB kodu, [System.Web.UI.Page] sınıfından türetilmiş bir [heure3] sınıfını tanımlar. Bu her zaman böyledir; bir web sayfası her zaman [System.Web.UI.Page] sınıfından türetilmelidir.
+  </li>
+  <li>Sınıf, [maintenant] adlı korumalı (protected) bir öznitelik bildirir. Korunan bir özniteliğe, türetilmiş sınıflardan doğrudan erişilebileceği bilinmektedir. Bu sayede, HTML ve [heure3.aspx] belgeleri, kodlarında [maintenant] verisinin değerine erişebilir.
+  </li>
+  <li>[maintenant] özniteliğinin başlatılması, [Page_Load] yordamında gerçekleştirilir. Daha sonra göreceğimiz üzere, [Page] türündeki bir nesneye web sunucusu tarafından bir dizi olay bildirilir. [Load] olayı, [Page] nesnesi ve bileşenleri oluşturulduğunda gerçekleşir. Bu olayın işleyicisi, [Handles MyBase.Load] yönergesi ile belirlenir.
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="w">    </span><span class="n">Private</span><span class="w"> </span><span class="n">Sub</span><span class="w"> </span><span class="nf">XX</span><span class="p">(</span><span class="n">ByVal</span><span class="w"> </span><span class="n">sender</span><span class="w"> </span><span class="n">As</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Object</span><span class="p">,</span><span class="w"> </span><span class="n">ByVal</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">As</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">EventArgs</span><span class="p">)</span><span class="w"> </span><span class="n">Handles</span><span class="w"> </span><span class="n">MyBase</span><span class="p">.</span><span class="n">Load</span>
+</code></pre></div>
+<ul>
+  <li>Olay işleyicisinin adı [XX] herhangi bir isim olabilir. İmzası ise yukarıda belirtilen şekilde olmalıdır. Şu an için bunun üzerinde durmayacağız. 
+  </li>
+  <li>Web sayfasının görüntülemesi gereken dinamik verilerin değerlerini hesaplamak için genellikle [Page.Load] olay yöneticisi kullanılır.
+  </li>
+</ul>
+
+<p>[heure3.spx] ve [heure3.aspx.vb] belgeleri, [&lt;webroot&gt;\chap2] içine yerleştirilir. Ardından bir tarayıcı kullanarak web sunucusuna (&lt;webroot&gt;,/aspnet) URL ve [http://localhost/aspnet/chap2/heure3.aspx] dosyalarını talep ederiz:</p>
+<p><img src="images/10000000000001F100000082B4F70899.png" width="497" height="130" style="width:13.15cm;height:3.44cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F100000082B4F70899.png" /></p>
+<p><span id="toc69180144" name="toc69180144" class="odt-bookmark-anchor"></span>
+<span id="toc69179886" name="toc69179886" class="odt-bookmark-anchor"></span></p>
+<h3 id="334-temel-ornek-4-varyant">3.3.4. <span style="color: #4f81bd">Temel örnek - 4. varyant</span></h3>
+<p><strong>Gerekli araçlar</strong>: bir metin düzenleyici, Cassini web sunucusu</p>
+<p>Önceki örnekle aynı örneği kullanıyoruz, ancak tüm kodu tek bir dosyada yeniden birleştiriyoruz: [heure4.aspx]:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">runat</span><span class="o">=</span><span class="s">&quot;server&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">     </span><span class="s1">&#39; görüntülenecek web sayfası verileri</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="s1">    Private maintenant As String</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="s1">     &#39;</span><span class="w"> </span><span class="nx">muhtemelen</span><span class="w"> </span><span class="nx">page_load</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span><span class="nx">Private</span><span class="w"> </span><span class="nx">Sub</span><span class="w"> </span><span class="nx">Page_Load</span><span class="p">(</span><span class="nx">ByVal</span><span class="w"> </span><span class="nx">sender</span><span class="w"> </span><span class="nx">As</span><span class="w"> </span><span class="nx">System</span><span class="p">.</span><span class="nb">Object</span><span class="p">,</span><span class="w"> </span><span class="nx">ByVal</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="nx">As</span><span class="w"> </span><span class="nx">System</span><span class="p">.</span><span class="nx">EventArgs</span><span class="p">)</span><span class="w"> </span><span class="nx">Handles</span><span class="w"> </span><span class="nx">MyBase</span><span class="p">.</span><span class="nx">Load</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">         </span><span class="err">&#39;</span><span class="nx">web</span><span class="w"> </span><span class="nx">sayfasının</span><span class="w"> </span><span class="nx">verileri</span><span class="w"> </span><span class="nx">hesaplanıyor</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">        </span><span class="nx">maintenant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">Now</span><span class="p">.</span><span class="nx">ToString</span><span class="p">(</span><span class="s2">&quot;T&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">    </span><span class="nx">End</span><span class="w"> </span><span class="nx">Sub</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>        <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Demo asp.net<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>    <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>    <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>        Il est
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>        <span class="err">&lt;</span>% =maintenant %&gt;
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Örnek 2&#x27;deki diziyi tekrar görüyoruz:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">runat</span><span class="o">=</span><span class="s">&quot;server&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="p">....</span><span class="w"> </span><span class="nx">code</span><span class="w"> </span><span class="nx">VB</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>... code HTML
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Bu sefer, VB kodu prosedürler halinde yapılandırılmıştır. Önceki örnekteki [Page_Load] prosedürü burada da yer almaktadır. Burada, tek başına bir .aspx sayfasının (ayrı bir dosyadaki VB koduyla bağlantılı olmayan), varsayılan olarak [Page] sınıfından türetilmiş bir sınıfa dönüştürüldüğünü göstermek istiyoruz. Böylece bu sınıfın özniteliklerini, yöntemlerini ve olaylarını kullanabiliriz. Burada da bu sınıfın [Load] olayını kullanarak bunu yapıyoruz.</p>
+<p>Test yöntemi öncekilerle aynıdır:</p>
+<p><img src="images/10000000000001F40000007B43B53408.png" width="500" height="123" style="width:13.229cm;height:3.254cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F40000007B43B53408.png" /></p>
+<p><span id="toc69180145" name="toc69180145" class="odt-bookmark-anchor"></span>
+<span id="toc69179887" name="toc69179887" class="odt-bookmark-anchor"></span></p>
+<h3 id="335-temel-ornek-varyant-5">3.3.5. <span style="color: #4f81bd">Temel örnek - varyant 5</span></h3>
+<p><strong>Gerekli araçlar</strong>: bir metin düzenleyici, Cassini web sunucusu</p>
+<p>Örnek 3&#x27;te olduğu gibi, VB kodunu ve HTML kodunu iki ayrı dosyaya ayırıyoruz. VB kodu, [heure5.aspx.vb] dosyasına yerleştirilir:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">Public</span><span class="w"> </span><span class="n">Class</span><span class="w"> </span><span class="n">heure5</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">Inherits</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Web</span><span class="p">.</span><span class="n">UI</span><span class="p">.</span><span class="n">Page</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">     </span><span class="err">&#39;</span><span class="w"> </span><span class="n">görüntülenecek</span><span class="w"> </span><span class="n">web</span><span class="w"> </span><span class="n">sayfası</span><span class="w"> </span><span class="n">verileri</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="n">Protected</span><span class="w"> </span><span class="n">maintenant</span><span class="w"> </span><span class="n">As</span><span class="w"> </span><span class="n">String</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="n">Private</span><span class="w"> </span><span class="n">Sub</span><span class="w"> </span><span class="nf">Page_Load</span><span class="p">(</span><span class="n">ByVal</span><span class="w"> </span><span class="n">sender</span><span class="w"> </span><span class="n">As</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Object</span><span class="p">,</span><span class="w"> </span><span class="n">ByVal</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">As</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">EventArgs</span><span class="p">)</span><span class="w"> </span><span class="n">Handles</span><span class="w"> </span><span class="n">MyBase</span><span class="p">.</span><span class="n">Load</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">         </span><span class="err">&#39;</span><span class="n">web</span><span class="w"> </span><span class="n">sayfasının</span><span class="w"> </span><span class="n">verileri</span><span class="w"> </span><span class="n">hesaplanır</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">        </span><span class="n">maintenant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Date</span><span class="p">.</span><span class="n">Now</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s">&quot;T&quot;</span><span class="p">)</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="n">End</span><span class="w"> </span><span class="n">Sub</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="n">End</span><span class="w"> </span><span class="n">Class</span>
+</code></pre></div>
+<p>HTML kodu, [heure5.aspx] içine yerleştirilmiştir:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-html">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;%@ Page Inherits=&quot;heure5&quot; %&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;html&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;head&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &lt;title&gt;Demo asp.net&lt;/title&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;/head&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;body&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Il est</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &lt;% =maintenant %&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;/body&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;/html&gt;<span style="color:#0000ff"></span></span></span>
+</code></pre></div>
+
+<p>Bu sefer, [Page] yönergesi artık HTML kodu ile VB kodu arasındaki bağlantıyı belirtmiyor. Web sunucusu, VB kodunu derlemek için artık bu kodu bulamıyor (src özniteliği yok). Bu derlemeyi bizim yapmamız gerekiyor. Bu nedenle, bir DOS penceresinde VB ve [heure5.aspx.vb] sınıflarını derliyoruz:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>dos&gt;dir
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>23/03/2004  18:34                  133 heure1.aspx
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>24/03/2004  09:47                  232 heure2.aspx
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>24/03/2004  10:16                  183 heure3.aspx
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>24/03/2004  10:16                  332 heure3.aspx.vb
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>24/03/2004  14:31                  440 heure4.aspx
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>24/03/2004  14:45                  332 heure5.aspx.vb
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>24/03/2004  14:56                  148 heure5.aspx
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>dos&gt;vbc /r:system.dll /r:system.web.dll /t:library /out:heure5.dll heure5.aspx.vb
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>Compilateur Microsoft (R) Visual Basic .NET version 7.10.3052.4
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>dos&gt;dir heure5.dll
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>24/03/2004  14:51                3 072 heure5.dll
+</code></pre></div>
+<p>Yukarıda, derleyicinin [vbc.exe] yürütülebilir dosyası, DOS makinesindeki PATH içindeydi. Eğer öyle olmasaydı, SDK.NET&#x27;in kurulduğu klasör ağacında bulunan [vbc.exe] dosyasının tam yolunu belirtmek gerekirdi. [Page]&#x27;ten türetilen sınıflar, DLL ve [system.dll, system.web.dll] dosyalarında bulunan kaynaklara ihtiyaç duyar; bu nedenle derleyicinin /r seçeneği ile bu dosyalara referans verilir. /t :library seçeneği, bir DLL dosyası oluşturulmasını istediğimizi belirtmek için kullanılır. /out seçeneği ise oluşturulacak dosyanın adını belirtir; bu örnekte [heure5.dll]. Bu dosya, [heure5.aspx] web belgesinin ihtiyaç duyduğu [heure5] sınıfını içerir. Ancak web sunucusu, ihtiyaç duyduğu DLL dosyalarını belirli konumlarda arar. Bu konumlardan biri, dizin yapısının kökünde bulunan [bin] klasörüdür. Bu kök, bizim &lt;webroot&gt; olarak adlandırdığımız yerdir. IIS sunucusu için bu genellikle &lt;sürücü&gt;:\inetpub\wwwroot şeklindedir; burada &lt;sürücü&gt;, DLL&#x27;in kurulduğu sürücüdür (C, D, ...) sürücüsüdür. Cassini sunucusu için bu kök dizin, sunucuyu başlattığınızda kullandığınız /path parametresine karşılık gelir. Bu değerin, görev çubuğundaki sunucu simgesine çift tıklayarak elde edilebileceğini hatırlatalım:</p>
+<p><img src="images/10000000000001A9000000DC78182022.png" width="425" height="220" style="width:11.245cm;height:5.821cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A9000000DC78182022.png" /></p>
+<p>&lt;webroot&gt;, yukarıdaki [Physical Path] özniteliğine karşılık gelir. Dolayısıyla, &lt;webroot&gt;\bin adlı bir klasör oluşturup [heure5.dll] dosyasını bu klasöre yerleştiriyoruz:</p>
+<p><img src="images/100000000000012D0000004E1C588EAC.png" width="301" height="78" style="width:7.964cm;height:2.064cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000012D0000004E1C588EAC.png" /></p>
+<p>Hazırız. Cassini sunucusundan (&lt;webroot&gt;,/aspnet) URL [http://localhost/aspnet/chap2/heure5.aspx] dosyasını talep ediyoruz:</p>
+<p><img src="images/10000000000001EB0000007E32B2E5BB.png" width="491" height="126" style="width:12.991cm;height:3.334cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EB0000007E32B2E5BB.png" /></p>
+<p><span id="toc69180146" name="toc69180146" class="odt-bookmark-anchor"></span>
+<span id="toc69179888" name="toc69179888" class="odt-bookmark-anchor"></span></p>
+<h3 id="336-temel-ornek-varyant-6">3.3.6. <span style="color: #4f81bd">Temel örnek - varyant 6</span></h3>
+<p><strong>Gerekli araçlar</strong>: bir metin düzenleyici, Cassini web sunucusu</p>
+<p>Şimdiye kadar, dinamik bir web uygulamasının iki bileşeni olduğunu gösterdik:</p>
+<ol>
+  <li>sayfanın dinamik kısımlarını hesaplamak için VB kodu
+  </li>
+  <li>sayfada bu değerlerin görüntülenmesi için bazen VB kodunu da içeren HTML kodu. Bu kısım, web istemcisine gönderilen yanıtı temsil eder.
+  </li>
+</ol>
+
+<ol>
+<li>bileşene sayfanın <strong>denetleyici</strong> bileşeni, 2. bileşene ise <strong>sunum</strong> bileşeni denir. <strong>Sunum</strong> bileşeni, mümkün olduğunca az VB kodu içermeli, hatta hiç VB kodu içermemelidir. Bunun mümkün olduğunu göreceğiz. Burada, yalnızca bir denetleyici bulunan ve sunum bileşeninin bulunmadığı bir örnek gösteriyoruz. Sunum bileşeninin yardımı olmadan, denetleyici müşteriye verilecek yanıtı kendisi oluşturur.</li>
+</ol>
+<p>Sunum kodu şu şekilde olur:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a> &lt;%@ Page src=&quot;heure6.aspx.vb&quot; Language=&quot;vb&quot; AutoEventWireup=&quot;false&quot; Inherits=&quot;heure6&quot; %&gt;
+</code></pre></div>
+<p>Görüldüğü gibi, içinde artık HTML kodu bulunmuyor. Yanıt doğrudan denetleyicide oluşturuluyor:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Public Class heure6
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    Inherits System.Web.UI.Page
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    Private Sub Page_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>         &#39; yanıt oluşturuluyor
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>        Dim HTML As String
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>        HTML = &quot;<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;&lt;</span><span class="nt">head</span><span class="p">&gt;&lt;</span><span class="nt">title</span><span class="p">&gt;</span>heure6<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;&lt;/</span><span class="nt">head</span><span class="p">&gt;&lt;</span><span class="nt">body</span><span class="p">&gt;</span>Il est &quot;
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>        HTML += Date.Now.ToString(&quot;T&quot;)
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>        HTML += &quot;<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>&quot;
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>         &#39; yanıt gönderiliyor
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>        Response.Write(HTML)
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>    End Sub
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>End Class
+</code></pre></div>
+<p>Denetleyici burada yanıtın yalnızca dinamik kısımlarını değil, yanıtın tamamını oluşturur. Ayrıca yanıtı da gönderir. Bunu, [Page] sınıfının [HttpResponse] türündeki [Response] özelliğini kullanarak yapar. Bu, sunucunun istemciye verdiği yanıtı temsil eden bir nesnedir. [HttpResponse] sınıfı, istemciye gönderilecek olan HTML akışına yazmak için [Write] yöntemine sahiptir. Burada, gönderilecek HTML akışının tamamını [HTML] değişkenine aktarıyoruz ve bunu [Response.Write(HTML)] aracılığıyla istemciye gönderiyoruz.</p>
+<p>Cassini sunucusundan (&lt;webroot&gt;,/aspnet) [http://localhost/aspnet/chap2/heure6.aspx] URL’sini talep ediyoruz:</p>
+<p><img src="images/100000000000022B000000A4C9F8B55B.png" width="555" height="164" style="width:14.684cm;height:4.339cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000022B000000A4C9F8B55B.png" /></p>
+<p><span id="toc69180147" name="toc69180147" class="odt-bookmark-anchor"></span>
+<span id="toc69179889" name="toc69179889" class="odt-bookmark-anchor"></span></p>
+<h3 id="337-sonuc">3.3.7. <span style="color: #4f81bd">Sonuç</span></h3>
+<p>Bundan sonra, dinamik bir web belgesindeki VB ve HTML kodlarını iki ayrı dosyaya yerleştiren 3. yöntemi kullanacağız. Bu yöntemin avantajı, bir web sayfasını iki bileşene ayırmasıdır:</p>
+<ol>
+  <li>sayfanın dinamik kısımlarını hesaplamak için yalnızca VB kodundan oluşan bir <b>denetleyici</b> bileşeni
+  </li>
+  <li>müşteriye gönderilen yanıt olan bir <b>sunum</b> bileşeni. Bu bileşen, dinamik değerlerin görüntülenmesi için bazen VB kodunu da içeren HTML kodundan oluşur. Her zaman sunum bölümünde VB kodunu en aza indirgemeyi hedefleyeceğiz; ideal olan ise hiç içermemesidir.
+  </li>
+</ol>
+
+<ol>
+<li>yöntemde gösterildiği gibi, denetleyici web uygulamasından bağımsız olarak derlenebilir. Bu, yalnızca koda odaklanma ve her derlemede tüm hataların listesini elde etme avantajı sağlar. Denetleyici derlendikten sonra web uygulaması test edilebilir. Önceden derleme yapılmazsa, derleme işlemini web sunucusu gerçekleştirir ve hatalar tek tek bildirilir. Bu durum zahmetli bulunabilir.</li>
+</ol>
+<p>Aşağıdaki örnekler için şu araçlar yeterlidir:</p>
+<ul>
+  <li>uygulamanın HTML ve VB belgelerini oluşturmak için bir metin düzenleyici (belgeler basit olduğunda)
+  </li>
+  <li>IDE geliştirme aracı, NET sınıflarını oluşturmak için kullanılır; böylece bu tür bir aracın kod yazımına sağladığı yardımdan yararlanılabilir. Bu tür bir araç örneği olarak <b>CSharpDevelop </b>(http://www.icsharpcode.net) verilebilir. Kullanım örneği ekte ([Les outils du développement web]) gösterilmiştir.
+  </li>
+  <li>Uygulamanın tanıtım sayfalarını oluşturmak için <b>WebMatrix</b> aracını kullanın (bkz. ek [Les outils du développement web]).
+  </li>
+  <li><b>Cassini</b> sunucusu
+  </li>
+</ul>
+
+<p>Tüm bu araçlar ücretsizdir.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        <strong>Serge Tahé</strong> tarafından yazılan bu kurs-eğitim kılavuzu,
+        <em>Creative Commons Atıf – Ticari Olmayan Kullanım –
+        Aynı Lisansla Paylaş 3.0 Değiştirilmemiş</em> lisansının koşullarına göre kamuoyuna sunulmaktadır.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
